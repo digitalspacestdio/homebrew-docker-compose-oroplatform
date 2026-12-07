@@ -41,6 +41,7 @@ Read the file that matches the task; do not preload them all:
 - [references/agents.md](references/agents.md): `orodc agents` (CMS conventions, coding rules, installation guides).
 - [references/workflow.md](references/workflow.md): local dev, PHP/app commands, database actions, SSH access with agent forwarding, platform defaults, Oro URLs.
 - [references/proxy.md](references/proxy.md): proxy and domain troubleshooting for `*.docker.local`.
+- [references/agent-runs.md](references/agent-runs.md): running `orodc` without a terminal (agents, CI, scripts): argument quoting, environment variables, mutagen sync, container caches, Oro functional tests.
 
 ## Usage Rules
 
