@@ -279,22 +279,13 @@ Build frontend assets. **This step is MANDATORY** - frontend will not work witho
 
 **YOU MUST EXECUTE THIS STEP:**
 
-**Recommended (with watch mode for development):**
-```bash
-orodc exec bin/console oro:assets:build default -w
-```
-*The `-w` flag enables "watch" mode, which rebuilds assets automatically when files change (useful for development)*
-
-**Alternative (one-time build without watch mode):**
 ```bash
 orodc exec bin/console oro:assets:build
 ```
-*Use this for production builds or when you don't need automatic rebuilding*
 
 **Important Notes**:
 - This step may take several minutes depending on the number of assets
-- Watch mode (`-w`) keeps the process running - you can stop it with Ctrl+C after initial build
-- For production, use one-time build without watch mode
+- **Do NOT add `-w` / `--watch`**: watch mode keeps the process running and never returns, so an agent or a script hangs on it. A developer can start watch mode by hand in a terminal later
 - **DO NOT skip this step** - frontend will not work without it
 
 ### Step 6: Clear and Warm Up Cache
