@@ -56,7 +56,7 @@
 **Key Commands:**
 - Symfony console: `orodc exec bin/console <command>`
 - Cache operations: `orodc exec bin/console cache:clear`
-- Database migrations: `orodc exec bin/console oro:migration:load`
+- Database migrations: `orodc exec bin/console oro:platform:update --force`
 - Install assets: `orodc exec bin/console oro:assets:install`
 
 **Admin Credentials:**
@@ -74,16 +74,16 @@
 - Clear cache: `orodc exec bin/console cache:clear`
 - Warm up cache: `orodc exec bin/console cache:warmup`
 - Install assets: `orodc exec bin/console oro:assets:install`
-- Run migrations: `orodc exec bin/console oro:migration:load`
-- Build assets: `orodc exec bin/console oro:assets:build default -w`
+- Run migrations: `orodc exec bin/console oro:platform:update --force`
+- Build assets: `orodc exec bin/console oro:assets:build` (one-time build; never add `-w` / `--watch`, watch mode does not exit)
 
 **🚨 IMPORTANT - When Installing New Oro Project:**
 - **If user requests demo data** → use `--sample-data=y` in oro:install command
 - **If user does NOT want demo data** → use `--sample-data=n` in oro:install command
-- **Assets build is ALWAYS required** → `orodc exec bin/console oro:assets:build default -w`
+- **Assets build is ALWAYS required** → `orodc exec bin/console oro:assets:build`
 - **DO NOT skip assets build** - frontend will not work without it!
 
 **After Installation - CRITICAL Steps (DO NOT SKIP):**
-1. **🔴 Assets build**: `orodc exec bin/console oro:assets:build default -w` - REQUIRED
+1. **🔴 Assets build**: `orodc exec bin/console oro:assets:build` - REQUIRED
 2. **Cache operations**: `orodc exec bin/console cache:clear && orodc exec bin/console cache:warmup`
 3. **Verify**: Access frontend and admin panel to confirm everything works

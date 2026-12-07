@@ -75,7 +75,8 @@ get_agents_dir() {
 
 # Show usage
 show_usage() {
-  local cms_type=$(get_cms_type)
+  local cms_type
+  cms_type=$(get_cms_type) || true
   local cms_example=""
   local other_cms_example=""
 
@@ -146,8 +147,10 @@ main() {
     exit 0
   fi
 
-  local agents_dir=$(get_agents_dir)
-  local cms_type=$(get_cms_type)
+  local agents_dir
+  agents_dir=$(get_agents_dir) || true
+  local cms_type
+  cms_type=$(get_cms_type) || true
 
   # Handle subcommands
   case "${subcommand}" in
@@ -220,16 +223,8 @@ main() {
         exit 1
       fi
 
-      # Check if CMS-specific file references common part
-      # If it mentions "common" or references common rules, show common first
-      local needs_common=false
-      if grep -qiE "(common|see.*common|orodc agents rules.*common)" "${cms_file}" 2>/dev/null
-      then
-        needs_common=true
-      fi
-
-      # Show common coding rules only if CMS file references it
-      if [[ "${needs_common}" == "true" ]] && [[ -f "${agents_dir}/AGENTS_CODING_RULES_common.md" ]]
+      # Common coding rules apply to every CMS: always show them first
+      if [[ -f "${agents_dir}/AGENTS_CODING_RULES_common.md" ]]
       then
         get_file_content "${agents_dir}/AGENTS_CODING_RULES_common.md"
         echo ""
